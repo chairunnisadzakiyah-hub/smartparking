@@ -4,7 +4,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
 DB_PATH = ROOT / "smart_parking.db"
-SLOTS_CSV = ROOT / "dataset" / "parking_slots.csv"
+SLOTS_CSV = ROOT / "parking_slots.csv"
 
 def get_connection():
     return sqlite3.connect(DB_PATH, check_same_thread=False)
