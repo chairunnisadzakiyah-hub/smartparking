@@ -3,6 +3,9 @@ import streamlit as st
 import pandas as pd
 import uuid
 from datetime import datetime
+from zoneinfo import ZoneInfo
+
+WIB = ZoneInfo("Asia/Jakarta")
 
 from database import (
     initialize_database,
@@ -350,7 +353,7 @@ def create_ticket(row, method, score=0.0):
             "area": area_name(row["covered"]),
             "score": float(score),
             "method": method,
-            "time": datetime.now().strftime("%d-%m-%Y %H:%M:%S")
+            "time": datetime.now(WIB).strftime("%d-%m-%Y %H:%M:%S")
         }
 
         st.session_state.recommendations = None
