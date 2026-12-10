@@ -33,15 +33,21 @@ ADMIN_PASSWORD = "admin123"
 
 
 st.markdown("""
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
+/* ==============================
+   THEME ADAPTIVE
+============================== */
+
 html, body, [class*="css"] {
-    font-family: Inter, sans-serif;
+    font-family: 'Inter', sans-serif;
 }
 
 .stApp {
-    background: #f3f6fb;
+    background: var(--background-color);
+    color: var(--text-color);
 }
 
 .block-container {
@@ -49,6 +55,10 @@ html, body, [class*="css"] {
     padding-top: 2rem;
     padding-bottom: 2rem;
 }
+
+/* ==============================
+   SIDEBAR
+============================== */
 
 section[data-testid="stSidebar"] {
     background: #11213b;
@@ -58,18 +68,42 @@ section[data-testid="stSidebar"] * {
     color: white;
 }
 
+/* ==============================
+   METRIC CARDS
+============================== */
+
 div[data-testid="stMetric"] {
-    background: white;
-    border: 1px solid #e4eaf2;
+    background: var(--secondary-background-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
     padding: 17px;
     border-radius: 14px;
 }
+
+/* ==============================
+   BUTTON
+============================== */
 
 div.stButton > button {
     border-radius: 10px;
     font-weight: 600;
     min-height: 42px;
 }
+
+/* ==============================
+   INPUT
+============================== */
+
+.stTextInput input,
+.stNumberInput input,
+.stTextArea textarea {
+    background: var(--secondary-background-color);
+    color: var(--text-color);
+}
+
+/* ==============================
+   HERO
+============================== */
 
 .hero-box {
     background: linear-gradient(120deg, #10213f, #245c9c);
@@ -80,15 +114,19 @@ div.stButton > button {
 }
 
 .hero-box h1 {
-    color: white;
+    color: white !important;
     font-size: 35px;
     font-weight: 800;
 }
 
 .hero-box p {
-    color: #dceaff;
+    color: #dceaff !important;
     font-size: 15px;
 }
+
+/* ==============================
+   TICKET
+============================== */
 
 .ticket-heading {
     background: #142c4e;
@@ -98,13 +136,17 @@ div.stButton > button {
     text-align: center;
 }
 
+/* ==============================
+   PARKING SLOT
+============================== */
+
 .slot-free {
     background: #e8f8ef;
     border: 1px solid #9bd8b0;
     border-radius: 12px;
     padding: 12px;
     text-align: center;
-    color: #166534;
+    color: #166534 !important;
 }
 
 .slot-busy {
@@ -113,7 +155,76 @@ div.stButton > button {
     border-radius: 12px;
     padding: 12px;
     text-align: center;
-    color: #991b1b;
+    color: #991b1b !important;
+}
+
+/* ==============================
+   TABLE
+============================== */
+
+div[data-testid="stDataFrame"] {
+    width: 100%;
+}
+
+/* ==============================
+   MOBILE RESPONSIVE
+============================== */
+
+@media screen and (max-width: 768px) {
+
+    .block-container {
+        padding: 1rem 0.7rem 2rem 0.7rem;
+    }
+
+    .hero-box {
+        padding: 22px 17px;
+        border-radius: 15px;
+    }
+
+    .hero-box h1 {
+        font-size: 23px !important;
+        line-height: 1.3;
+    }
+
+    .hero-box p {
+        font-size: 13px;
+    }
+
+    h1 {
+        font-size: 1.6rem !important;
+    }
+
+    h2 {
+        font-size: 1.35rem !important;
+    }
+
+    h3 {
+        font-size: 1.1rem !important;
+    }
+
+    div[data-testid="stMetric"] {
+        padding: 10px;
+        border-radius: 10px;
+    }
+
+    div[data-testid="stHorizontalBlock"] {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    div[data-testid="column"] {
+        min-width: 145px;
+        flex: 1 1 145px;
+    }
+
+    div.stButton > button {
+        min-height: 44px;
+        font-size: 13px;
+    }
+
+    section[data-testid="stSidebar"] {
+        min-width: 250px;
+    }
 }
 </style>
 """, unsafe_allow_html=True)
