@@ -3,7 +3,7 @@ import joblib
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
-MODEL_PATH = ROOT / "models" / "knn_model.pkl"
+MODEL_PATH = ROOT / "knn_model.pkl"
 
 def load_model():
     if not MODEL_PATH.exists():
